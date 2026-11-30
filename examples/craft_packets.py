@@ -1,5 +1,10 @@
 """Katman üretme/ayrıştırma demosu — yetki gerektirmez."""
 
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from paketlab.dns import DNS
 from paketlab.layers import ARP, Ether, IPv4, TCP, UDP, Packet
 

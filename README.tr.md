@@ -30,14 +30,33 @@ gerektirmez**; ham soket özellikleri (sniff, SYN tarama, ham IP gönderimi) roo
 
 ## Kurulum
 
+Çalışma zamanı bağımlılığı yok, Python 3.9+ yeterli. Depodan çalıştırmak için
+**hiçbir şey kurmanız gerekmez**:
+
 ```bash
 git clone https://github.com/grbqq/paketlab.git
 cd paketlab
-python3 -m pip install -e .
-paketlab --version
+python3 -m paketlab --version
+./bin/paketlab --version        # aynı şey, pratik başlatıcı
 ```
 
-Çalışma zamanı bağımlılığı yok. Python 3.9+.
+İsteğe bağlı izole kurulum (`paketlab` komutunu istiyorsanız):
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -e .
+.venv/bin/paketlab --version
+```
+
+> **macOS notu:** sistem Python'u genelde pip 21.x taşır; bu sürüm
+> `pyproject.toml` tabanlı editable kurulumu desteklemez
+> (`ERROR: File "setup.py" or "setup.cfg" not found`).
+> Yukarıdaki venv tarifini kullanın (pip'i venv **içinde** güncelleyin) ya da
+> doğrudan `python3 -m paketlab` çalıştırın — kurulum gerekmez.
+
+Aşağıdaki örneklerde `paketlab` yerine kurulum yapmadıysanız
+`python3 -m paketlab` veya `./bin/paketlab` yazabilirsiniz.
 
 ## Hızlı başlangıç (kütüphane)
 

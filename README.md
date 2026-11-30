@@ -30,14 +30,33 @@ reassembly and four explainable detectors run **without root**; raw-socket featu
 
 ## Install
 
+No runtime dependencies, Python 3.9+. You do **not** need to install anything to
+run from a checkout:
+
 ```bash
 git clone https://github.com/grbqq/paketlab.git
 cd paketlab
-python3 -m pip install -e .
-paketlab --version
+python3 -m paketlab --version
+./bin/paketlab --version        # same thing, convenience launcher
 ```
 
-No runtime dependencies. Python 3.9+.
+Optional isolated install (recommended if you want the `paketlab` command):
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -e .
+.venv/bin/paketlab --version
+```
+
+> **macOS note:** the system Python often ships pip 21.x, which cannot do
+> editable installs from `pyproject.toml`
+> (`ERROR: File "setup.py" or "setup.cfg" not found`).
+> Use the venv recipe above (upgrade pip *inside the venv*) or simply
+> `python3 -m paketlab` — no install required.
+
+In the examples below, `paketlab` can be replaced with `python3 -m paketlab`
+or `./bin/paketlab` if you did not install the package.
 
 ## Quick start (library)
 
