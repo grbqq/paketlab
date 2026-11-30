@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paketlab"
+version = "0.1.0"
+description = "Zero-dependency Python packet crafting, pcap analysis and network attack lab toolkit"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Naim Taşlı" }]
+keywords = ["network", "packet", "pcap", "security", "red-team", "scapy-alternative", "tcp", "dns"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Networking",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.scripts]
+paketlab = "paketlab.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/grbqq/paketlab"
+Source = "https://github.com/grbqq/paketlab"
+Issues = "https://github.com/grbqq/paketlab/issues"
+
+[tool.setuptools.packages.find]
+include = ["paketlab*"]
