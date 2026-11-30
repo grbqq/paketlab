@@ -26,7 +26,8 @@ gerektirmez**; ham soket özellikleri (sniff, SYN tarama, ham IP gönderimi) roo
 | Akışlar | TCP akış birleştirme: sıra dışı tamponlama, tekrar ayıklama, boşluk raporu, yön başına bayt |
 | Tespit | ARP spoof (MAC değişimi), SYN flood, port taraması, DNS tüneli — her biri önem derecesi ve kanıtla |
 | Canlı (root) | IP sniff, SYN tarama, ham IP gönderimi |
-| Canlı (root'suz) | TCP connect taraması, TTL/pencere/MSS'ten pasif OS tahmini |
+| Canlı (root'suz) | TCP connect taraması, ARP taraması (UDP tetikleme + sistem ARP önbelleği), pasif OS tahmini |
+| Keşif | Ham soket olmadan yerel alt ağ ARP taraması: IP↔MAC tablosu (metin/JSON) |
 
 ## Kurulum
 
@@ -97,6 +98,10 @@ paketlab pcap yakalama.pcap --flows
 # Tüm tespit kurallarını pcap üzerinde çalıştır
 paketlab detect yakalama.pcap
 
+# Yerel ağ envanteri (root gerekmez)
+python3 -m paketlab arp-scan
+python3 -m paketlab arp-scan --subnet 192.168.1.0/24 --json
+
 # Yalnızca yetkili laboratuvar:
 paketlab scan 127.0.0.1 --ports 22,80,443
 sudo paketlab scan 192.168.1.10 --ports 1-1024 --syn
@@ -141,6 +146,9 @@ tüm tespit kurallarını, CLI çıkış kodlarını ve root gerektiren yolları
 - IPv6 uzantı başlıkları ayrıştırılmaz (temel başlık + TCP/UDP).
 - pcapng desteklenmez; `editcap -F pcap` veya Wireshark ile dönüştürün.
 - Canlı ARP spoof yok — ARP paketi üretme ve spoof *tespiti* var.
+- `arp-scan` önbellek tabanlıdır: yerel alt ağı UDP ile dürtüp çekirdeğin ARP
+  önbelleğini doldurur, sonra okur. Yalnızca aynı L2 segmentindeki hostları görür;
+  ARP'ye yanıt vermeyen cihazları atlar.
 - macOS'ta canlı yakalama ham IP soketi kullanır (Ethernet/ARP çerçevesi yok).
 - OS tahmini bilinçli olarak düşük güvenilirlikte bir sezgidir.
 

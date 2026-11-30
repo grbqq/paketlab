@@ -26,7 +26,8 @@ reassembly and four explainable detectors run **without root**; raw-socket featu
 | Flows | TCP stream reassembly with out-of-order buffering, retransmission removal, gap reporting, per-direction bytes |
 | Detection | ARP spoof (MAC change), SYN flood, port scan, DNS tunneling — each with severity + evidence |
 | Live (root) | IP sniffing, SYN scan, raw IP send |
-| Live (no root) | TCP connect scan, passive OS guess from TTL/window/MSS |
+| Live (no root) | TCP connect scan, ARP scan (UDP trigger + system ARP cache), passive OS guess |
+| Discovery | ARP scan of the local subnet without raw sockets: IP↔MAC table as text or JSON |
 
 ## Install
 
@@ -103,6 +104,10 @@ paketlab pcap capture.pcap --flows
 # Run all detectors against a capture
 paketlab detect capture.pcap
 
+# Local network inventory (no root needed)
+python3 -m paketlab arp-scan
+python3 -m paketlab arp-scan --subnet 192.168.1.0/24 --json
+
 # Authorized lab only:
 paketlab scan 127.0.0.1 --ports 22,80,443
 sudo paketlab scan 192.168.1.10 --ports 1-1024 --syn
@@ -147,6 +152,9 @@ CLI exit codes and root-gated code paths.
 - IPv6 extension headers are not parsed (base header + TCP/UDP only).
 - pcapng is not supported; convert with `editcap -F pcap` or Wireshark.
 - Live ARP spoofing is not included — ARP packet building and spoof *detection* are.
+- `arp-scan` is cache-based: it probes the local subnet with UDP so the kernel fills
+  the ARP cache, then reads it. It only sees hosts on the same L2 segment and skips
+  hosts that do not answer ARP.
 - Live capture on macOS uses raw IP sockets (no Ethernet/ARP frames).
 - OS guessing is a heuristic with low confidence by design.
 

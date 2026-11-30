@@ -247,6 +247,28 @@ def cmd_scan(args) -> int:
     return 0
 
 
+def cmd_arp_scan(args) -> int:
+    from .arp_scan import arp_scan
+
+    results = arp_scan(
+        subnet=args.subnet,
+        iface=args.iface,
+        wait=args.wait,
+        limit=args.limit,
+        include_self=args.include_self,
+    )
+    if args.json:
+        _json_print({"subnet": results[0]["subnet"] if results else args.subnet, "hosts": results})
+        return 0
+    if not results:
+        _print("canlı host bulunamadı (alt ağ: %s)" % (args.subnet or "otomatik"))
+        return 0
+    _print("%d canlı host:" % len(results))
+    for record in results:
+        _print("  %-15s %-17s %s" % (record["ip"], record["mac"], record.get("interface") or ""))
+    return 0
+
+
 def cmd_sniff(args) -> int:
     from .live import PrivilegeError, sniff
 
@@ -321,6 +343,17 @@ def build_parser() -> argparse.ArgumentParser:
     scan.add_argument("--workers", type=int, default=32, help="eşzamanlı bağlantı sayısı")
     scan.add_argument("--json", action="store_true", help="JSON çıktı")
     scan.set_defaults(func=cmd_scan)
+
+    arp_scan_parser = subparsers.add_parser(
+        "arp-scan", help="yerel alt ağda ARP taraması (root gerekmez)"
+    )
+    arp_scan_parser.add_argument("--subnet", help="CIDR (varsayılan: arayüzün alt ağı)")
+    arp_scan_parser.add_argument("--iface", help="arayüz (varsayılan: varsayılan rota)")
+    arp_scan_parser.add_argument("--wait", type=float, default=1.5, help="yanıt bekleme süresi (sn)")
+    arp_scan_parser.add_argument("--limit", type=int, default=4096, help="en fazla host sayısı")
+    arp_scan_parser.add_argument("--include-self", action="store_true", help="kendi IP'yi de listele")
+    arp_scan_parser.add_argument("--json", action="store_true", help="JSON çıktı")
+    arp_scan_parser.set_defaults(func=cmd_arp_scan)
 
     sniff = subparsers.add_parser("sniff", help="canlı IP trafiği yakala (root gerekir)")
     sniff.add_argument("--count", type=int, default=0, help="0 = süresiz")

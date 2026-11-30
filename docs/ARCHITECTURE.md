@@ -11,6 +11,7 @@ paketlab/
 ├── pcap.py        klasik pcap oku/yaz (µs/ns, iki bayt sırası)
 ├── flows.py       TCP akış birleştirme
 ├── detect.py      ARP spoof / SYN flood / port scan / DNS tüneli kuralları
+├── arp_scan.py    root'suz yerel ağ keşfi: UDP tetikleme + sistem ARP önbelleği
 ├── live.py        root'suz connect tarama, root'lu SYN tarama/sniff/gönderim, OS tahmini
 └── cli.py         komut satırı (decode, pcap, detect, scan, sniff, send)
 ```
@@ -65,6 +66,18 @@ böylece hem CLI'da insan okunur hem JSON'da makine işlenebilir çıktı verir.
 - **SYN flood**: aynı `(hedef IP, hedef port)` için pencerede SYN sayısı eşiği.
 - **Port scan**: tek kaynaktan pencerede farklı hedef port sayısı eşiği.
 - **DNS tüneli**: etiket uzunluğu veya aynı alan adı altındaki benzersiz sorgu sayısı.
+
+## ARP taraması (root'suz keşif)
+
+`arp_scan`, alt ağdaki her adrese kısa bir UDP datagramı gönderir; çekirdek
+hedefe ulaşmak için ARP çözümlemesi yapar ve gelen yanıtları önbelleğe yazar.
+Ardından `arp -an` (yoksa `/proc/net/arp`) okunur, alt ağa ait IP↔MAC çiftleri
+süzülür. Avantajı root gerektirmemesi; sınırı yalnızca aynı L2 segmentinde
+çalışması ve ARP'ye yanıt vermeyen cihazları kaçırması.
+
+Arayüz bilgisi `ifconfig`/`ip addr` çıktısından, varsayılan arayüz
+`route -n get default`/`ip route` çıktısından ayrıştırılır; macOS ve Linux
+biçimleri ayrı ayrı test edilir.
 
 ## Canlı işlemler ve yetki sınırı
 
