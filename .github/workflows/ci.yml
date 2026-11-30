@@ -28,4 +28,4 @@ jobs:
       - name: Smoke test CLI
         run: |
           paketlab --version
-          paketlab decode --hex "4500002800004000400600000a0000010a00000204d2005000000000000000005000020000" --root ip
+          paketlab decode --hex "4500002800004000400626ce0a0000010a00000204d2005000000000000000005002020000000000" --root ip
